@@ -1,14 +1,14 @@
 require_relative 'hardcoded_reference_list'
-require_relative 'uptime/transformer'
+require_relative 'downtime/transformer'
 
 # Although this file is included in the gem, it is not intended to be used by
 # users of the gem - it is referenced only at build/deploy time, from the
-# corresponding rspecs and the Rakefile, to push Upptime's uptime data into
+# corresponding rspecs and the Rakefile, to push Upptime's downtime data into
 # BigQuery via the existing DfE::ReferenceData::BigQuery module.
 
 module DfE
   module ReferenceData
-    module Uptime
+    module Downtime
       SCHEMA = {
         id: :string,
         name: :string,

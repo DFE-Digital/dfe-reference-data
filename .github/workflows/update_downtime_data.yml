@@ -1,4 +1,4 @@
-name: Update Uptime Data
+name: Update Downtime Data
 
 # Runs on every push to a pull request branch for now, for easy testing.
 # TODO: switch this to a `schedule:` cron trigger once this is confirmed working.
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  update-uptime-table:
+  update-downtime-table:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,8 +19,8 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
 
-      - name: Push uptime data to BigQuery
-        run: bundle exec rake update_uptime_table
+      - name: Push downtime data to BigQuery
+        run: bundle exec rake update_downtime_table
         env:
           BIGQUERY_CREDENTIALS: ${{ secrets.BIGQUERY_CREDENTIALS }}
           BIGQUERY_PROJECT: cross-teacher-services

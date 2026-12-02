@@ -2,7 +2,7 @@ require 'date'
 
 module DfE
   module ReferenceData
-    module Uptime
+    module Downtime
       # Transforms Upptime's `summary.json` format (an array of services, each with
       # a `dailyMinutesDown` map of date => minutes down) into a hash of records
       # keyed by ID, suitable for passing to a +HardcodedReferenceList+.

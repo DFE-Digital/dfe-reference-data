@@ -1,9 +1,9 @@
-require_relative '../../../../../lib/dfe/reference_data/uptime/transformer'
+require_relative '../../../../../lib/dfe/reference_data/downtime/transformer'
 require 'json'
 require 'bundler'
 
-RSpec.describe DfE::ReferenceData::Uptime::Transformer do
-  let(:fixture_path) { Bundler.root.join('spec/fixtures/uptime.json').to_s }
+RSpec.describe DfE::ReferenceData::Downtime::Transformer do
+  let(:fixture_path) { Bundler.root.join('spec/fixtures/downtime.json').to_s }
   let(:services) { JSON.parse(File.read(fixture_path)) }
 
   describe '.call' do
