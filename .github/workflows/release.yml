@@ -16,7 +16,7 @@ jobs:
         ruby-version: '3.4'
         bundler-cache: true
     - name: Install SQLite3 Gem
-      run: gem install sqlite3 -v '~> 1.4.0'
+      run: gem install sqlite3 -v '~> 2.0.0'
     - run: bundle exec rake update_bigquery_tables
       env:
         BIGQUERY_CREDENTIALS: ${{ secrets.BIGQUERY_CREDENTIALS }}

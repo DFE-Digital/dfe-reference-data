@@ -1,0 +1,34 @@
+name: Update Downtime Data
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-downtime-table:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Push downtime data to BigQuery
+        run: bundle exec rake update_downtime_table
+        env:
+          BIGQUERY_CREDENTIALS: ${{ secrets.BIGQUERY_CREDENTIALS }}
+          BIGQUERY_PROJECT: cross-teacher-services
+          BIGQUERY_DATASET: dfe_reference_data
+
+      - name: Push downtime data to BigQuery dev dataset
+        run: bundle exec rake update_downtime_table
+        env:
+          BIGQUERY_CREDENTIALS: ${{ secrets.BIGQUERY_CREDENTIALS }}
+          BIGQUERY_PROJECT: cross-teacher-services
+          BIGQUERY_DATASET: dfe_reference_data_dev
