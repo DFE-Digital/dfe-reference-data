@@ -4,8 +4,7 @@ name: Update Bank Holidays
 on:
   workflow_dispatch:
   schedule:
-    # Runs every hour
-    - cron: "0 * * * *"
+    - cron: "0 6 * * *"
 
 permissions:
   contents: write
