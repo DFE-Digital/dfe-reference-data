@@ -19,7 +19,7 @@ DfE::ReferenceData::BigQuery::Config.configure do |config|
 end
 
 # Omit this test if we don't have credentials available
-if false && DfE::ReferenceData::BigQuery::Config.obtain_credentials.any?
+if DfE::ReferenceData::BigQuery::Config.obtain_credentials.any?
   RSpec.describe DfE::ReferenceData::BigQuery do
     let(:test_data) do
       DfE::ReferenceData::HardcodedReferenceList.new(
